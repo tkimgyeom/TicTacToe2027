@@ -124,15 +124,19 @@ struct TicTacToeView: View {
 
     // Runs when a player clicks a square.
     // index is the square's index in the board list, from 0 to 8.
+    // Runs when a player clicks a square.
+    // index is the square's index in the board list, from 0 to 8.
     func play(at index: Int) {
-
-        // Put the current player's mark on the square.
-        board[index] = currentPlayer
-
-        // Now it is the other player's turn.
-        switchPlayer()
+        
+        if board[index] == "" {
+            board[index] = currentPlayer
+            switchPlayer()
+            message = "Click a square to put your mark there."
+        } else {
+            
+            message = "That square is taken. Click an empty square."
+        }
     }
-
     // Passes the turn to the other player.
     func switchPlayer() {
         if currentPlayer == "X" {
